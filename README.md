@@ -157,9 +157,13 @@ npm run test:smoke
 
 ---
 
-## Environment Variables & Capture Modes
+## Environment Variables & BYOK Key Setup
 
-All variables in [.env.example](.env.example) are optional. API keys can also be entered directly in the workspace UI under **Capture & Model Settings**, where they stay in browser `localStorage`.
+All variables in [.env.example](.env.example) are optional. Fluency Mirror follows a **Bring Your Own Key (BYOK)** model: evaluatable out of the box in offline deterministic mode, with full AI coaching unlocked when you paste a key into **Capture & Model Settings** (saved only in browser `localStorage`) or configure `.env`:
+
+- **Google Gemini (Recommended Free Tier):** Create a key in [Google AI Studio](https://aistudio.google.com/apikey) (`aistudio.google.com/apikey`) and paste it into **Capture & Model Settings > Gemini API Key** (top-right pill in `/app`).
+- **OpenAI:** Create a key on [OpenAI Platform](https://platform.openai.com/api-keys), switch **LLM Provider** to **OpenAI**, and paste your `sk-...` key.
+- **Wispr Flow API (Optional):** Only needed if switching from **Wispr Desktop + Mic** to **Wispr Flow API** streaming; obtain an `fl-...` developer key from [Wispr Flow Platform](https://platform.wisprflow.ai).
 
 | Variable | Purpose | Default / Behavior When Omitted |
 | :--- | :--- | :--- |

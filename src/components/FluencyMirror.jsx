@@ -117,6 +117,7 @@ export function FluencyMirror({
   onPracticeFollowUp,
   onBackToSetup,
   onRetrySameAttempt,
+  onOpenLlmSettings,
 }) {
   const audioRef = useRef(null);
   const ttsSessionRef = useRef(0);
@@ -345,6 +346,16 @@ export function FluencyMirror({
               <span className="w-1.5 h-1.5 rounded-full bg-blue-600" />
               {formatModeLabel(analysis.mode)}
             </span>
+            {analysis.mode === 'local_fallback' && onOpenLlmSettings && (
+              <button
+                type="button"
+                onClick={onOpenLlmSettings}
+                title="Fluency Mirror is BYOK — click to paste your Gemini or OpenAI API key for AI coaching"
+                className="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-amber-50 text-amber-800 border border-amber-200/90 hover:bg-amber-100 transition-colors"
+              >
+                + Add BYOK key for AI
+              </button>
+            )}
             <span className="text-xs text-zinc-400 tabular-nums">
               {wordCount} words · {analysis.wordsPerMin || 0} WPM
             </span>

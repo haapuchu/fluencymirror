@@ -24,7 +24,9 @@ export function ScenarioSetup({
   onChangeLanguageCode,
   captureModeLabel,
   isWisprDesktop,
+  hasLlmKey = false,
   onOpenSettings,
+  onOpenLlmSettings,
   dictionaryContext,
   resumeText,
   onChangeResumeText,
@@ -417,6 +419,20 @@ export function ScenarioSetup({
           >
             {contextLoading ? 'Syncing Role & Generating Drills…' : 'Sync Role & Generate Drills'}
           </button>
+
+          {!hasLlmKey && onOpenLlmSettings && (
+            <p className="text-[11px] text-zinc-500 text-center leading-snug">
+              BYOK product · Running local extractor until you{' '}
+              <button
+                type="button"
+                onClick={onOpenLlmSettings}
+                className="text-blue-600 hover:text-blue-800 font-medium underline underline-offset-2"
+              >
+                add a free Gemini or OpenAI key
+              </button>
+              .
+            </p>
+          )}
 
           {/* Compact Synced Role Alignment Summary + Collapsible Wispr Dictionary */}
           {isSynced && (

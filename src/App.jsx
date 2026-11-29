@@ -117,6 +117,7 @@ function ProductWorkspace({ onBackToLanding }) {
 
   const [envKeys, setEnvKeys] = useState({ gemini: false, openai: false, wispr: false });
   const [showKeyPanel, setShowKeyPanel] = useState(false);
+  const [settingsFocusTarget, setSettingsFocusTarget] = useState('capture-mode');
   const [showGuide, setShowGuide] = useState(() => {
     try {
       return localStorage.getItem(ONBOARDING_STORAGE_KEY) !== 'true';
@@ -446,7 +447,8 @@ function ProductWorkspace({ onBackToLanding }) {
     });
   }, []);
 
-  const openCaptureSettings = useCallback(() => {
+  const openCaptureSettings = useCallback((focusTarget = 'capture-mode') => {
+    setSettingsFocusTarget(focusTarget);
     setShowKeyPanel(true);
     requestAnimationFrame(() => {
       requestAnimationFrame(() => {
@@ -456,9 +458,10 @@ function ProductWorkspace({ onBackToLanding }) {
         } else {
           window.scrollTo({ top: 0, behavior: 'smooth' });
         }
-        const select = document.getElementById('fm-capture-mode-select');
-        if (select) {
-          select.focus({ preventScroll: true });
+        const targetId = focusTarget === 'llm-key' ? 'fm-llm-key-input' : 'fm-capture-mode-select';
+        const el = document.getElementById(targetId);
+        if (el) {
+          el.focus({ preventScroll: true });
         }
       });
     });
@@ -481,11 +484,13 @@ function ProductWorkspace({ onBackToLanding }) {
     settings.llmProvider === 'openai'
       ? Boolean(settings.openaiKey || envKeys.openai)
       : Boolean(settings.geminiKey || envKeys.gemini);
+  const hasBrowserLlmKey =
+    settings.llmProvider === 'openai' ? Boolean(settings.openaiKey?.trim()) : Boolean(settings.geminiKey?.trim());
   const hasWisprApiKey = Boolean(settings.wisprKey || envKeys.wispr);
   const captureModeLabel = getCaptureModeLabel(settings.captureMode, hasWisprApiKey);
   const llmStatusLabel = hasLlmKey
-    ? `${settings.llmProvider === 'openai' ? 'OpenAI' : 'Gemini'} Active`
-    : 'Keyless Fallback';
+    ? `${settings.llmProvider === 'openai' ? 'OpenAI' : 'Gemini'} ${hasBrowserLlmKey ? 'BYOK Active' : 'Active'}`
+    : 'BYOK · Add LLM Key';
 
   const currentAnalysis = attemptNumber === 2 ? attempt2Analysis : attempt1Analysis;
   const hasRoleContext = Boolean(resumeText.trim() || jobText.trim());
@@ -599,11 +604,15 @@ function ProductWorkspace({ onBackToLanding }) {
               type="button"
               onClick={() => {
                 if (showKeyPanel) setShowKeyPanel(false);
-                else openCaptureSettings();
+                else openCaptureSettings(hasLlmKey ? 'capture-mode' : 'llm-key');
               }}
-              className="status-pill min-w-0"
+              className={`status-pill min-w-0 ${!hasLlmKey ? 'border-amber-300/90 hover:border-amber-400' : ''}`}
               aria-expanded={showKeyPanel}
-              title="Open Capture & Model Settings"
+              title={
+                hasLlmKey
+                  ? 'Open Capture & Model Settings'
+                  : 'BYOK Architecture: Click to paste your Gemini or OpenAI API key (runs local rules offline until added)'
+              }
             >
               <span className={`status-dot ${hasLlmKey ? 'active' : 'fallback'}`} />
               <span className="truncate">{captureModeLabel} · {llmStatusLabel}</span>
@@ -618,6 +627,7 @@ function ProductWorkspace({ onBackToLanding }) {
           settings={settings}
           onChange={setSettings}
           envKeys={envKeys}
+          focusTarget={settingsFocusTarget}
         />
 
         <OnboardingGuide
@@ -628,6 +638,8 @@ function ProductWorkspace({ onBackToLanding }) {
           analyzing={analyzing}
           contextLoading={contextLoading}
           hasRoleContext={hasRoleContext}
+          hasLlmKey={hasLlmKey}
+          onOpenLlmSettings={() => openCaptureSettings('llm-key')}
         />
 
         <CrutchMemoryBar
@@ -725,7 +737,9 @@ function ProductWorkspace({ onBackToLanding }) {
             onChangeLanguageCode={setLanguageCode}
             captureModeLabel={captureModeLabel}
             isWisprDesktop={settings.captureMode === 'wispr_desktop'}
-            onOpenSettings={openCaptureSettings}
+            hasLlmKey={hasLlmKey}
+            onOpenSettings={() => openCaptureSettings('capture-mode')}
+            onOpenLlmSettings={() => openCaptureSettings('llm-key')}
             dictionaryContext={dictionaryContext}
             resumeText={resumeText}
             onChangeResumeText={setResumeText}
@@ -788,6 +802,7 @@ function ProductWorkspace({ onBackToLanding }) {
               onPracticeFollowUp={handlePracticeFollowUp}
               onRetrySameAttempt={() => beginCapture(attemptNumber)}
               onBackToSetup={handleBackToSetup}
+              onOpenLlmSettings={() => openCaptureSettings('llm-key')}
             />
           </div>
         )}

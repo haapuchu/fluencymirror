@@ -37,6 +37,8 @@ export function OnboardingGuide({
   analyzing,
   contextLoading,
   hasRoleContext,
+  hasLlmKey = false,
+  onOpenLlmSettings,
 }) {
   if (!isOpen) return null;
 
@@ -102,9 +104,24 @@ export function OnboardingGuide({
               </button>
             </div>
 
-            <div className="flex items-center gap-2 text-xs text-zinc-500 font-medium">
-              <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
-              <span>Works offline · No mic or API key required for demo</span>
+            <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-500 font-medium">
+              <span className={`w-2 h-2 rounded-full shrink-0 ${hasLlmKey ? 'bg-emerald-500' : 'bg-amber-400'}`} />
+              {hasLlmKey ? (
+                <span>BYOK AI active · Local deterministic fallback also built in</span>
+              ) : (
+                <span>
+                  BYOK architecture · Runs locally out of the box ·{' '}
+                  {onOpenLlmSettings && (
+                    <button
+                      type="button"
+                      onClick={onOpenLlmSettings}
+                      className="text-blue-600 hover:text-blue-800 underline underline-offset-2 font-medium"
+                    >
+                      Add Gemini / OpenAI key →
+                    </button>
+                  )}
+                </span>
+              )}
             </div>
           </div>
 

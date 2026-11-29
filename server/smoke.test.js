@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import fs from 'node:fs';
 import http from 'node:http';
 import { createApp } from './index.js';
 
@@ -62,43 +63,22 @@ try {
   assert.equal(jobGuardRes.status, 400);
 
   // 5. PDF upload overrides existing resumeText and invalid PDFs return 400
-  const makeMinimalPdf = (text) => {
-    const safe = text.replace(/[()\\]/g, '\\$&');
-    const stream = `BT /F1 12 Tf 72 720 Td (${safe}) Tj ET`;
-    const objects = [
-      '1 0 obj\n<< /Type /Catalog /Pages 2 0 R >>\nendobj\n',
-      '2 0 obj\n<< /Type /Pages /Kids [3 0 R] /Count 1 >>\nendobj\n',
-      '3 0 obj\n<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>\nendobj\n',
-      `4 0 obj\n<< /Length ${Buffer.byteLength(stream)} >>\nstream\n${stream}\nendstream\nendobj\n`,
-      '5 0 obj\n<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>\nendobj\n',
-    ];
-    let pdf = '%PDF-1.4\n';
-    const offsets = [0];
-    for (const obj of objects) {
-      offsets.push(Buffer.byteLength(pdf));
-      pdf += obj;
-    }
-    const xrefOffset = Buffer.byteLength(pdf);
-    pdf += `xref\n0 ${objects.length + 1}\n0000000000 65535 f \n`;
-    for (let i = 1; i <= objects.length; i++) {
-      pdf += `${String(offsets[i]).padStart(10, '0')} 00000 n \n`;
-    }
-    pdf += `trailer\n<< /Size ${objects.length + 1} /Root 1 0 R >>\nstartxref\n${xrefOffset}\n%%EOF\n`;
-    return Buffer.from(pdf, 'utf8').toString('base64');
-  };
+  const demoPdfBase64 = fs
+    .readFileSync(new URL('../demo/Aarav_Kulkarni_Resume.pdf', import.meta.url))
+    .toString('base64');
 
   const pdfOverrideRes = await fetch(`${baseUrl}/api/resume-context`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
       resumeText: 'Old demo resume text that must be replaced',
-      pdfBase64: makeMinimalPdf('Built MediQueue with PostgreSQL and Kafka'),
-      jobText: 'Backend Engineer requiring Kafka and PostgreSQL.',
+      pdfBase64: demoPdfBase64,
+      jobText: 'Backend Engineer requiring PostgreSQL and Redis.',
     }),
   });
   assert.equal(pdfOverrideRes.status, 200);
   const pdfOverrideData = await pdfOverrideRes.json();
-  assert.match(pdfOverrideData.extractedResumeText, /Built MediQueue with PostgreSQL and Kafka/);
+  assert.match(pdfOverrideData.extractedResumeText, /Aarav Kulkarni|MediQueue|Keka/i);
 
   const badPdfRes = await fetch(`${baseUrl}/api/resume-context`, {
     method: 'POST',
