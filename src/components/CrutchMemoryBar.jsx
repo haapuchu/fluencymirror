@@ -10,8 +10,8 @@ export function CrutchMemoryBar({ memory, onReset }) {
   const topCrutch = entries[0]?.[0];
 
   return (
-    <div className="card px-4 py-2.5 mb-5 fade-in flex flex-wrap items-center justify-between gap-3">
-      <div className="flex flex-wrap items-center gap-2.5 text-xs">
+    <div className="card px-3.5 py-2.5 sm:px-4 mb-4 sm:mb-5 fade-in flex flex-wrap items-center justify-between gap-2.5 sm:gap-3 min-w-0">
+      <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 text-xs min-w-0">
         <span className="badge bg-zinc-900 text-white shrink-0">
           {memory.sessionsCompleted} {memory.sessionsCompleted === 1 ? 'session' : 'sessions'}
         </span>

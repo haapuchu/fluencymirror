@@ -236,13 +236,57 @@ export function LandingPage({ onNavigateApp }) {
       // Brief calm settle gap before repeating wave
       tl.add({ duration: 420 }, '+=0');
 
+      const panelEl = root.closest('.panel');
+      let sectionVisible = true;
+      const isDiagramPaused = () => {
+        const btn = panelEl?.querySelector('.dg-pause');
+        return Boolean(
+          btn && (btn.classList.contains('is-paused') || btn.getAttribute('aria-pressed') === 'true')
+        );
+      };
+
+      const syncPauseState = () => {
+        const paused = isDiagramPaused();
+        if (paused) {
+          root.setAttribute('data-paused', 'true');
+          tl.pause();
+        } else {
+          root.removeAttribute('data-paused');
+          if (sectionVisible) tl.play();
+        }
+      };
+
+      const handlePanelClick = (ev) => {
+        if (ev.target instanceof Element && ev.target.closest('.dg-pause')) {
+          requestAnimationFrame(syncPauseState);
+        }
+      };
+      if (panelEl) {
+        panelEl.addEventListener('click', handlePanelClick);
+      }
+
+      let pauseBtnObserver = null;
+      if (panelEl && 'MutationObserver' in window) {
+        pauseBtnObserver = new MutationObserver(() => {
+          syncPauseState();
+        });
+        pauseBtnObserver.observe(panelEl, {
+          childList: true,
+          subtree: true,
+          attributes: true,
+          attributeFilter: ['class', 'aria-pressed'],
+        });
+      }
+
       const wfSection = document.getElementById('workflow');
       if (wfSection && 'IntersectionObserver' in window) {
         if (ioObserver) ioObserver.disconnect();
+        const rect = wfSection.getBoundingClientRect();
+        sectionVisible = rect.bottom > 0 && rect.top < window.innerHeight;
         ioObserver = new IntersectionObserver(
           (entries) => {
-            const visible = entries.some((entry) => entry.isIntersecting);
-            if (visible) tl.play();
+            sectionVisible = entries.some((entry) => entry.isIntersecting);
+            if (sectionVisible && !isDiagramPaused()) tl.play();
             else tl.pause();
           },
           { threshold: 0.15 }
@@ -250,7 +294,11 @@ export function LandingPage({ onNavigateApp }) {
         ioObserver.observe(wfSection);
       }
 
+      syncPauseState();
+
       disposeWorkflowAnime = () => {
+        if (panelEl) panelEl.removeEventListener('click', handlePanelClick);
+        if (pauseBtnObserver) pauseBtnObserver.disconnect();
         tl.revert();
         orbsLayer.remove();
       };

@@ -335,10 +335,10 @@ export function FluencyMirror({
     (analysis.events || []).find((ev) => ev.id === (hoveredEventId || activeEventId)) || null;
 
   return (
-    <div className="space-y-5 fade-in">
+    <div className="space-y-4 sm:space-y-5 fade-in min-w-0">
       {/* Top Diagnostic Header Card */}
-      <div className="card px-4 py-3.5 sm:px-5 sm:py-4 flex flex-wrap items-center justify-between gap-3 sm:gap-4">
-        <div className="space-y-1 min-w-0">
+      <div className="card p-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 sm:gap-4 min-w-0">
+        <div className="space-y-1.5 min-w-0">
           <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
             <span className="badge bg-zinc-900 text-white">Attempt {attemptNumber}</span>
             {scenario?.category && <span className="badge badge-neutral">{scenario.category}</span>}
@@ -356,26 +356,26 @@ export function FluencyMirror({
                 + Add BYOK key for AI
               </button>
             )}
-            <span className="text-xs text-zinc-400 tabular-nums">
+            <span className="text-[11px] sm:text-xs text-zinc-400 tabular-nums">
               {wordCount} words · {analysis.wordsPerMin || 0} WPM
             </span>
           </div>
           {scenario?.title && (
-            <h2 className="text-base sm:text-lg font-semibold text-zinc-900 tracking-tight sm:truncate">
+            <h2 className="text-[15px] sm:text-lg font-semibold text-zinc-900 tracking-tight break-words sm:truncate">
               {scenario.title}
             </h2>
           )}
         </div>
 
-        <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:shrink-0">
-          <button type="button" onClick={onBackToSetup} className="btn btn-ghost btn-sm flex-1 sm:flex-none justify-center">
+        <div className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-2 w-full sm:w-auto sm:shrink-0">
+          <button type="button" onClick={onBackToSetup} className="btn btn-ghost btn-sm justify-center min-h-[38px] sm:min-h-0">
             ← Back to Drills
           </button>
-          <button type="button" onClick={onRetrySameAttempt} className="btn btn-ghost btn-sm flex-1 sm:flex-none justify-center">
+          <button type="button" onClick={onRetrySameAttempt} className="btn btn-ghost btn-sm justify-center min-h-[38px] sm:min-h-0">
             Re-record
           </button>
           {attemptNumber === 1 && (
-            <button type="button" onClick={onStartRespeak} className="btn btn-primary btn-sm w-full sm:w-auto justify-center">
+            <button type="button" onClick={onStartRespeak} className="btn btn-primary btn-sm col-span-2 sm:col-span-1 w-full sm:w-auto justify-center min-h-[40px] sm:min-h-0">
               Practice Tightened Version →
             </button>
           )}
@@ -383,18 +383,18 @@ export function FluencyMirror({
       </div>
 
       {analysis.llmWarning && (
-        <div className="alert alert-warning flex items-center gap-2.5">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0" aria-hidden="true">
+        <div className="alert alert-warning flex items-start sm:items-center gap-2.5">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="shrink-0 mt-0.5 sm:mt-0" aria-hidden="true">
             <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z" />
             <line x1="12" y1="9" x2="12" y2="13" />
             <line x1="12" y1="17" x2="12.01" y2="17" />
           </svg>
-          <span>{analysis.llmWarning}</span>
+          <span className="min-w-0 break-words">{analysis.llmWarning}</span>
         </div>
       )}
 
       {wordCount < 6 && (
-        <div className="alert alert-warning flex items-center justify-between">
+        <div className="alert alert-warning flex flex-wrap items-center justify-between gap-2">
           <span>Audio unclear or very short ({wordCount} words).</span>
           <button type="button" onClick={onRetrySameAttempt} className="btn btn-sm btn-ghost bg-white">
             Re-record
@@ -403,8 +403,8 @@ export function FluencyMirror({
       )}
 
       {/* Interactive Diagnostic Audio Waveform Player inside Sky-Grain Studio Frame */}
-      <div className="fm-grain-stage rounded-2xl p-2.5 sm:p-4">
-        <div className="card overflow-hidden shadow-md">
+      <div className="fm-grain-stage rounded-xl sm:rounded-2xl p-2 sm:p-4 min-w-0">
+        <div className="card overflow-hidden shadow-md min-w-0">
         <audio
           ref={audioRef}
           src={audioUrl || undefined}
@@ -421,34 +421,34 @@ export function FluencyMirror({
         />
 
         {/* Top Chrome Control Bar */}
-        <div className="flex flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-5 border-b border-zinc-100 bg-zinc-50/70">
-          <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-5 sm:py-3 border-b border-zinc-100 bg-zinc-50/70">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 min-w-0">
             <button
               type="button"
               onClick={togglePlayPause}
               disabled={!audioUrl}
               aria-label={isPlaying ? 'Pause recording' : 'Play recording'}
-              className="inline-flex items-center justify-center w-9 h-9 rounded-full bg-zinc-900 text-white hover:bg-zinc-800 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm"
+              className="inline-flex items-center justify-center w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-zinc-900 text-white hover:bg-zinc-800 active:scale-95 transition-all disabled:opacity-40 disabled:cursor-not-allowed shadow-sm shrink-0"
             >
               {isPlaying ? (
-                <svg className="w-4 h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                   <rect x="4" y="3" width="2.8" height="10" rx="0.8" />
                   <rect x="9.2" y="3" width="2.8" height="10" rx="0.8" />
                 </svg>
               ) : (
-                <svg className="w-4 h-4 translate-x-[1px]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <svg className="w-3.5 h-3.5 sm:w-4 sm:h-4 translate-x-[1px]" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
                   <path d="M4.5 2.8a.6.6 0 0 1 .9-.52l8.2 5.2a.6.6 0 0 1 0 1.04l-8.2 5.2a.6.6 0 0 1-.9-.52V2.8z" />
                 </svg>
               )}
             </button>
 
-            <div className="flex items-center gap-1">
+            <div className="flex items-center gap-0.5 sm:gap-1 shrink-0">
               <button
                 type="button"
                 onClick={() => skipBy(-5)}
                 disabled={!audioUrl}
                 title="Rewind 5s"
-                className="px-2 py-1 rounded-md text-xs font-medium tabular-nums text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-1.5 sm:px-2 py-1 rounded-md text-[11px] sm:text-xs font-medium tabular-nums text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 -5s
               </button>
@@ -457,7 +457,7 @@ export function FluencyMirror({
                 onClick={() => skipBy(5)}
                 disabled={!audioUrl}
                 title="Forward 5s"
-                className="px-2 py-1 rounded-md text-xs font-medium tabular-nums text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+                className="px-1.5 sm:px-2 py-1 rounded-md text-[11px] sm:text-xs font-medium tabular-nums text-zinc-600 hover:bg-zinc-200/70 hover:text-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
               >
                 +5s
               </button>
@@ -465,7 +465,7 @@ export function FluencyMirror({
 
             <div className="h-4 w-px bg-zinc-200 hidden sm:block" />
 
-            <div className="text-xs tabular-nums flex items-baseline gap-1">
+            <div className="text-[11px] sm:text-xs tabular-nums flex items-baseline gap-1 shrink-0">
               <span className="font-semibold text-zinc-900">{formatClock(currentTime)}</span>
               <span className="text-zinc-400">/ {formatClock(totalDurationSec)}</span>
             </div>
@@ -488,24 +488,24 @@ export function FluencyMirror({
             )}
           </div>
 
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <button
               type="button"
               onClick={toggleSpeed}
               disabled={!audioUrl}
               title="Cycle playback speed (0.85x, 1x, 1.25x)"
-              className="px-2.5 py-1 rounded-md border border-zinc-200 bg-white text-xs font-medium tabular-nums text-zinc-700 hover:border-zinc-300 hover:text-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
+              className="px-2 sm:px-2.5 py-1 rounded-md border border-zinc-200 bg-white text-[11px] sm:text-xs font-medium tabular-nums text-zinc-700 hover:border-zinc-300 hover:text-zinc-900 disabled:opacity-40 disabled:cursor-not-allowed transition-colors"
             >
               {playbackRate}x
             </button>
-            <span className="inline-flex items-center px-2.5 py-1 rounded-md bg-white border border-zinc-200 text-xs font-medium text-zinc-700 tabular-nums">
+            <span className="inline-flex items-center px-2 sm:px-2.5 py-1 rounded-md bg-white border border-zinc-200 text-[11px] sm:text-xs font-medium text-zinc-700 tabular-nums">
               {analysis.wordsPerMin || 0} WPM
             </span>
           </div>
         </div>
 
         {/* Waveform Track */}
-        <div className="p-4 sm:px-5 sm:py-4 space-y-2.5 bg-white">
+        <div className="p-3 sm:px-5 sm:py-4 space-y-2.5 bg-white">
           <div
             role="slider"
             tabIndex={0}
@@ -520,7 +520,7 @@ export function FluencyMirror({
               if (e.key === 'ArrowRight') skipBy(2);
               else if (e.key === 'ArrowLeft') skipBy(-2);
             }}
-            className="relative h-20 rounded-xl bg-zinc-50 border border-zinc-200/90 px-3 py-2.5 cursor-pointer select-none group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
+            className="relative h-16 sm:h-20 rounded-xl bg-zinc-50 border border-zinc-200/90 px-2.5 sm:px-3 py-2 sm:py-2.5 cursor-pointer select-none touch-manipulation group focus:outline-none focus-visible:ring-2 focus-visible:ring-blue-600"
           >
             {/* Shaded Freeze (>1.2s) Zones */}
             {(analysis.events || [])
@@ -596,7 +596,7 @@ export function FluencyMirror({
             {hoverTime !== null && (
               <div
                 style={{ left: `${Math.min(97, Math.max(3, (hoverTime / totalDurationSec) * 100))}%` }}
-                className="absolute inset-y-1 w-px bg-zinc-400/80 pointer-events-none z-10"
+                className="hidden sm:block absolute inset-y-1 w-px bg-zinc-400/80 pointer-events-none z-10"
               >
                 <span className="absolute -top-6 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-zinc-900 text-white text-[10px] font-medium tabular-nums whitespace-nowrap shadow">
                   {hoverTime}s
@@ -641,7 +641,7 @@ export function FluencyMirror({
           {/* Bottom Timeline Footer */}
           <div className="flex flex-wrap items-center justify-between gap-2 pt-1 text-[11px] text-zinc-500">
             <span className="tabular-nums font-medium">0:00</span>
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
+            <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-4 gap-y-1">
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2 h-2 rounded-full bg-amber-500" /> Filler / Hinglish
               </span>
@@ -649,19 +649,35 @@ export function FluencyMirror({
                 <span className="w-2.5 h-2 rounded-sm bg-rose-500/80" /> Freeze &gt;1.2s
               </span>
               {!audioUrl && (
-                <span className="text-zinc-400">· Sample mode (waveform synthesized)</span>
+                <span className="text-zinc-400">· Sample waveform</span>
               )}
             </div>
             <span className="tabular-nums font-medium">{formatClock(totalDurationSec)}</span>
           </div>
+
+          {inspectedEvent && (
+            <div
+              className={`md:hidden flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-lg text-[11px] font-medium border ${
+                inspectedEvent.kind === 'freeze'
+                  ? 'bg-rose-50 text-rose-800 border-rose-200'
+                  : 'bg-amber-50 text-amber-800 border-amber-200'
+              }`}
+            >
+              <span className="truncate">
+                <strong className="tabular-nums">{inspectedEvent.timestampSec}s</strong> · {inspectedEvent.word}
+                {inspectedEvent.suggestion ? ` → ${inspectedEvent.suggestion}` : ''}
+              </span>
+              {audioUrl && <span className="shrink-0 opacity-75">Playing</span>}
+            </div>
+          )}
         </div>
         </div>
       </div>
 
       {/* Balanced 3-Column Diagnostic Core Row: Time-to-Point | Crutch & Pause Map | 3 Anchor Beats */}
-      <div className="grid gap-4 lg:grid-cols-12 items-stretch">
+      <div className="grid grid-cols-1 gap-3.5 sm:gap-4 lg:grid-cols-12 items-stretch min-w-0">
         {/* Card 1: Time-to-Point & Role Fit */}
-        <div className="lg:col-span-4 metric-card flex flex-col justify-between gap-4">
+        <div className="lg:col-span-4 metric-card flex flex-col justify-between gap-4 min-w-0">
           <div className="space-y-3">
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-2">
@@ -709,9 +725,9 @@ export function FluencyMirror({
         </div>
 
         {/* Card 2: Crutch & Pause Map (Timestamped Action List) */}
-        <div className="lg:col-span-4 metric-card flex flex-col justify-between gap-3">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
+        <div className="lg:col-span-4 metric-card flex flex-col justify-between gap-3 min-w-0">
+          <div className="space-y-3 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="section-number">2</span>
                 <span className="metric-label mb-0">Crutch &amp; Pause Map</span>
@@ -779,14 +795,14 @@ export function FluencyMirror({
         </div>
 
         {/* Card 3: 3 Anchor Beats & Tightened 30s Script */}
-        <div className="lg:col-span-4 card p-5 flex flex-col justify-between gap-3.5">
-          <div className="space-y-3">
-            <div className="flex items-center justify-between gap-2">
+        <div className="lg:col-span-4 card p-4 sm:p-5 flex flex-col justify-between gap-3.5 min-w-0">
+          <div className="space-y-3 min-w-0">
+            <div className="flex flex-wrap items-center justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="section-number">3</span>
                 <span className="section-heading">3 Anchor Beats</span>
               </div>
-              <div className="flex items-center gap-1.5">
+              <div className="flex items-center gap-1.5 shrink-0">
                 <SpeechPlaybackControl
                   speechKey="script"
                   text={analysis.tightenedScript}
@@ -839,13 +855,13 @@ export function FluencyMirror({
 
       {/* Card 4: AI Interviewer Follow-Up Questions (Horizontal 3-Col Grid) */}
       {followUpList.length > 0 && (
-        <div className="card p-5 space-y-4">
+        <div className="card p-4 sm:p-5 space-y-3.5 sm:space-y-4 min-w-0">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2.5">
-              <span className="section-number">4</span>
-              <div>
+            <div className="flex items-start sm:items-center gap-2.5 min-w-0">
+              <span className="section-number mt-0.5 sm:mt-0">4</span>
+              <div className="min-w-0">
                 <h3 className="section-heading">AI Interviewer Follow-Up Probes</h3>
-                <p className="text-xs text-zinc-500">
+                <p className="text-xs text-zinc-500 leading-relaxed">
                   {hasRoleContext
                     ? 'Grounded in what you spoke alongside your Resume/Projects & Target Job Posting'
                     : 'Generated from your spoken answer (add a Job Posting & Resume in setup for sharper probes)'}
@@ -854,15 +870,15 @@ export function FluencyMirror({
             </div>
           </div>
 
-          <div className="grid gap-3 md:grid-cols-3">
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-3 min-w-0">
             {followUpList.map((item, idx) => (
               <div
                 key={idx}
-                className="p-4 rounded-xl bg-zinc-50/70 border border-zinc-200/90 flex flex-col justify-between gap-3 hover:border-zinc-300 hover:bg-white transition-colors"
+                className="p-3.5 sm:p-4 rounded-xl bg-zinc-50/70 border border-zinc-200/90 flex flex-col justify-between gap-3 hover:border-zinc-300 hover:bg-white transition-colors min-w-0"
               >
-                <div className="space-y-2">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="badge badge-neutral">{item.focus || `Question ${idx + 1}`}</span>
+                <div className="space-y-2 min-w-0">
+                  <div className="flex items-start sm:items-center justify-between gap-2">
+                    <span className="badge badge-neutral max-w-full whitespace-normal text-left">{item.focus || `Question ${idx + 1}`}</span>
                     <SpeechPlaybackControl
                       speechKey={`probe-${idx}`}
                       text={item.question}
@@ -896,12 +912,12 @@ export function FluencyMirror({
       )}
 
       {/* Bottom Row: Collapsible Transcripts + Next Step Action Banner */}
-      <div className="space-y-3">
-        <div className="card p-4">
+      <div className="space-y-3 min-w-0">
+        <div className="card p-3.5 sm:p-4 min-w-0">
           <button
             type="button"
             onClick={() => setShowTranscripts((v) => !v)}
-            className="w-full flex items-center justify-between text-xs font-semibold text-zinc-700 hover:text-zinc-900"
+            className="w-full flex flex-wrap items-center justify-between gap-1.5 text-left text-xs font-semibold text-zinc-700 hover:text-zinc-900"
           >
             <span>{showTranscripts ? 'Hide Raw vs. Cleaned Transcript ▴' : 'Show Raw vs. Cleaned Transcript ▾'}</span>
             {transcriptsIdentical && (
@@ -910,20 +926,20 @@ export function FluencyMirror({
           </button>
 
           {showTranscripts && (
-            <div className="mt-4 pt-4 border-t border-zinc-100 space-y-3 fade-in">
+            <div className="mt-3.5 sm:mt-4 pt-3.5 sm:pt-4 border-t border-zinc-100 space-y-3 fade-in">
               {transcriptsIdentical && (
                 <p className="text-xs text-zinc-500 bg-slate-50 border border-slate-200 rounded-md px-3 py-2">
                   Identical to raw audio (Wispr Desktop text was not injected, so mic monitor transcript was used).
                 </p>
               )}
-              <div className="grid gap-4 sm:grid-cols-2">
-                <div>
-                  <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wide mb-2">Raw Verbatim</div>
-                  <p className="text-sm text-zinc-700 whitespace-pre-wrap leading-relaxed">{rawTrimmed || '—'}</p>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 min-w-0">
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wide mb-1.5 sm:mb-2">Raw Verbatim</div>
+                  <p className="text-sm text-zinc-700 whitespace-pre-wrap break-words leading-relaxed">{rawTrimmed || '—'}</p>
                 </div>
-                <div>
-                  <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wide mb-2">Cleaned Transcript</div>
-                  <p className="text-sm text-zinc-700 whitespace-pre-wrap leading-relaxed">{cleanTrimmed || '—'}</p>
+                <div className="min-w-0">
+                  <div className="text-xs font-semibold text-zinc-500 uppercase tracking-wide mb-1.5 sm:mb-2">Cleaned Transcript</div>
+                  <p className="text-sm text-zinc-700 whitespace-pre-wrap break-words leading-relaxed">{cleanTrimmed || '—'}</p>
                 </div>
               </div>
             </div>

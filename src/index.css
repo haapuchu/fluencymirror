@@ -110,12 +110,15 @@
   border: 1px solid var(--border);
   border-radius: var(--radius);
   box-shadow: var(--shadow-card);
+  min-width: 0;
   transition: box-shadow var(--transition), transform var(--transition);
 }
-.fm-app .card:hover { box-shadow: var(--shadow-lifted); }
-.fm-app .card-interactive:hover {
-  box-shadow: var(--shadow-lifted);
-  transform: translateY(-2px);
+@media (hover: hover) {
+  .fm-app .card:hover { box-shadow: var(--shadow-lifted); }
+  .fm-app .card-interactive:hover {
+    box-shadow: var(--shadow-lifted);
+    transform: translateY(-2px);
+  }
 }
 .fm-app .card-interactive:active { transform: translateY(0); }
 
@@ -478,13 +481,16 @@
 }
 
 /* ── Responsive ── */
+@media (max-width: 768px) {
+  .fm-app { background-attachment: scroll; }
+}
 @media (max-width: 640px) {
-  .fm-app .metric-card { padding: 16px; }
+  .fm-app .metric-card { padding: 14px 16px; min-width: 0; }
   .fm-app .metric-value { font-size: 24px; }
   .fm-app .timer-display { font-size: 36px; }
   .fm-app .mic-ring { width: 64px; height: 64px; font-size: 22px; }
   .fm-app .btn-lg { min-height: 44px; padding: 12px 18px; }
-  .fm-app .status-pill { max-width: 100%; }
+  .fm-app .status-pill { max-width: 100%; padding: 6px 11px; }
 }
 
 /* ── Utility ── */

@@ -538,6 +538,13 @@
       }
     }
 
+    .panel:has(> .loop-pause.is-paused) .fm-wave-scan,
+    .panel:has(> .loop-pause.is-paused) .fm-eq i,
+    .panel[data-paused="true"] .fm-wave-scan,
+    .panel[data-paused="true"] .fm-eq i {
+      animation-play-state: paused !important;
+    }
+
     .fm-wave-codec {
       display: inline-flex;
       align-items: center;
@@ -836,9 +843,10 @@
     }
 
     #workflow .dg[data-paused="true"] .dg-e .dg-line,
-    #workflow .dg[data-paused="true"] .dg-lit {
-      animation: none !important;
-      stroke-dasharray: none !important;
+    #workflow .dg[data-paused="true"] .dg-lit,
+    #workflow .panel:has(> .dg-pause.is-paused) .dg .dg-e .dg-line,
+    #workflow .panel:has(> .dg-pause.is-paused) .dg .dg-lit {
+      animation-play-state: paused !important;
     }
 
     #workflow .dg-node {

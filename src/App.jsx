@@ -70,6 +70,9 @@ export default function App() {
 
   useLayoutEffect(() => {
     document.documentElement.dataset.route = isAppRoute ? 'app' : 'landing';
+    if (isAppRoute) {
+      document.body.classList.remove('nav-locked');
+    }
     document.querySelectorAll('[data-landing-css]').forEach((el) => {
       el.disabled = isAppRoute;
     });
@@ -541,9 +544,9 @@ function ProductWorkspace({ onBackToLanding }) {
 
   return (
     <div className="fm-app">
-      <main className="max-w-6xl mx-auto px-4 sm:px-6 py-5 sm:py-7">
+      <main className="max-w-6xl mx-auto px-3.5 sm:px-6 py-4 sm:py-7">
         {/* Product Header + Single Consolidated Status Pill */}
-        <header className="mb-5 flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-zinc-200/80">
+        <header className="mb-4 sm:mb-5 flex flex-wrap items-center justify-between gap-2.5 sm:gap-4 pb-3 sm:pb-4 border-b border-zinc-200/80">
           <div>
             <div className="mb-1.5 flex flex-wrap items-center gap-2 text-xs font-medium text-zinc-500">
               {analyzing || step !== 'setup' ? (
@@ -590,7 +593,7 @@ function ProductWorkspace({ onBackToLanding }) {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2 w-full sm:w-auto sm:shrink-0">
+          <div className="flex items-center gap-2 w-full sm:w-auto sm:shrink-0">
             <button
               type="button"
               onClick={() => setShowGuide((v) => !v)}
@@ -610,7 +613,7 @@ function ProductWorkspace({ onBackToLanding }) {
                 if (showKeyPanel) setShowKeyPanel(false);
                 else openCaptureSettings(hasLlmKey ? 'capture-mode' : 'llm-key');
               }}
-              className={`status-pill min-w-0 ${!hasLlmKey ? 'border-amber-300/90 hover:border-amber-400' : ''}`}
+              className={`status-pill flex-1 sm:flex-none justify-between sm:justify-start min-w-0 ${!hasLlmKey ? 'border-amber-300/90 hover:border-amber-400' : ''}`}
               aria-expanded={showKeyPanel}
               title={
                 hasLlmKey
