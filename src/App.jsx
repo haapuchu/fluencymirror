@@ -416,6 +416,24 @@ function ProductWorkspace({ onBackToLanding }) {
     await handleExtractContext({ resumeText: DEMO_RESUME_TEXT, jobText: DEMO_JOB_TEXT });
   };
 
+  const openCaptureSettings = useCallback(() => {
+    setShowKeyPanel(true);
+    requestAnimationFrame(() => {
+      requestAnimationFrame(() => {
+        const panel = document.getElementById('fm-capture-settings');
+        if (panel) {
+          panel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        } else {
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+        const select = document.getElementById('fm-capture-mode-select');
+        if (select) {
+          select.focus({ preventScroll: true });
+        }
+      });
+    });
+  }, []);
+
   const handleBackToSetup = useCallback(async () => {
     analysisRunIdRef.current += 1;
     if (step === 'capture' || voice.status === 'recording') {
@@ -527,7 +545,10 @@ function ProductWorkspace({ onBackToLanding }) {
 
             <button
               type="button"
-              onClick={() => setShowKeyPanel((v) => !v)}
+              onClick={() => {
+                if (showKeyPanel) setShowKeyPanel(false);
+                else openCaptureSettings();
+              }}
               className="status-pill min-w-0"
               aria-expanded={showKeyPanel}
               title="Open Capture & Model Settings"
@@ -652,7 +673,7 @@ function ProductWorkspace({ onBackToLanding }) {
             onChangeLanguageCode={setLanguageCode}
             captureModeLabel={captureModeLabel}
             isWisprDesktop={settings.captureMode === 'wispr_desktop'}
-            onOpenSettings={() => setShowKeyPanel(true)}
+            onOpenSettings={openCaptureSettings}
             dictionaryContext={dictionaryContext}
             resumeText={resumeText}
             onChangeResumeText={setResumeText}

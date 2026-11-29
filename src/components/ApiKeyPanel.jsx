@@ -10,7 +10,7 @@ export function ApiKeyPanel({ isOpen, onClose, settings, onChange, envKeys }) {
   if (!isOpen) return null;
 
   return (
-    <div className="card p-5 mb-6 fade-in border-zinc-300">
+    <div id="fm-capture-settings" className="card p-5 mb-6 fade-in border-zinc-300 scroll-mt-6">
       <div className="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-zinc-100">
         <div>
           <h2 className="text-sm font-semibold text-zinc-900">Capture &amp; Model Settings</h2>
@@ -25,11 +25,14 @@ export function ApiKeyPanel({ isOpen, onClose, settings, onChange, envKeys }) {
 
       <div className="grid gap-4 sm:grid-cols-2 text-sm">
         <div>
-          <label className="block font-medium text-zinc-700 mb-1.5">Speech Capture Mode</label>
+          <label htmlFor="fm-capture-mode-select" className="block font-medium text-zinc-700 mb-1.5">
+            Speech Capture Mode
+          </label>
           <select
+            id="fm-capture-mode-select"
             value={settings.captureMode}
             onChange={(e) => onChange({ ...settings, captureMode: e.target.value })}
-            className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-zinc-900/10 focus:border-zinc-900"
+            className="w-full bg-white border border-zinc-200 rounded-lg px-3 py-2 text-sm text-zinc-900 focus:outline-none focus:ring-2 focus:ring-blue-600/20 focus:border-blue-600"
           >
             <option value="wispr_desktop">Wispr Desktop + Mic (Recommended)</option>
             <option value="browser_voice">Browser Voice (No Wispr Needed)</option>
