@@ -1,0 +1,194 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage{lmodern}
+\usepackage[a4paper,top=19mm,bottom=20mm,left=21mm,right=21mm]{geometry}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{lastpage}
+\usepackage[hidelinks]{hyperref}
+
+\definecolor{ink}{HTML}{111827}
+\definecolor{muted}{HTML}{4B5563}
+\definecolor{rulegray}{HTML}{D1D5DB}
+\definecolor{accent}{HTML}{1D4ED8}
+
+\color{ink}
+\raggedbottom
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5.5pt}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\emergencystretch=1.5em
+
+% Clean editorial headings
+\titleformat{\section}
+  {\large\bfseries\color{ink}}
+  {\thesection.}{0.55em}{}
+  [\vspace{2pt}{\color{rulegray}\titlerule[0.6pt]}]
+\titlespacing*{\section}{0pt}{13pt}{6pt}
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{ink}}
+  {}{0pt}{}
+\titlespacing*{\subsection}{0pt}{9pt}{3pt}
+
+% Running header and footer
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.4pt}
+\renewcommand{\footrule}{\hbox to\headwidth{\color{rulegray}\leaders\hrule height \footrulewidth\hfill}}
+\fancyfoot[L]{\footnotesize\color{muted}Fluency Mirror \textbar\ Team Lotux \textbar\ Scaler x Wispr Flow Hackathon}
+\fancyfoot[R]{\footnotesize\color{muted}Page \thepage\ of \pageref{LastPage}}
+
+% Balanced list spacing
+\setlist[itemize]{leftmargin=16pt,itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=18pt,itemsep=3.5pt,topsep=3pt,parsep=0pt}
+
+\newcolumntype{L}[1]{>{\raggedright\arraybackslash}p{#1}}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\begin{document}
+
+% Document Masthead
+{\footnotesize\bfseries\color{accent}SCALER x WISPR FLOW HACKATHON \quad\textbar\quad PRODUCT \& LAUNCH PROPOSAL\par}
+\vspace{3pt}
+{\LARGE\bfseries Fluency Mirror\par}
+\vspace{3pt}
+{\normalsize\color{muted}A voice-first spoken clarity coach for Indian college graduates and early-career engineers.\par}
+\vspace{8pt}
+{\small
+\textbf{Submitted by:} Yumnam Adit Singh (Team Lotux) \par
+\vspace{2pt}
+\textbf{Live App:} \href{https://fluencymirror.onrender.com}{https://fluencymirror.onrender.com} \quad\textbar\quad
+\textbf{Code:} \href{https://github.com/haapuchu/fluencymirror}{https://github.com/haapuchu/fluencymirror}
+\par}
+\vspace{6pt}
+{\color{ink}\hrule height 1pt}
+\vspace{6pt}
+
+\textbf{Overview.} Fluency Mirror trains live spoken delivery rather than writing or Western accents. A user answers a 45-second interview or standup prompt out loud while live text stays hidden (Blind Capture), reviews exact audio timestamps for long pauses and Hinglish filler words, and immediately re-speaks a shorter 30-second version using three brief cue notes from their own answer.
+
+\section{Problem and Solution}
+
+\subsection{The Problem}
+Final-year students and early-career engineers from Tier 2 and Tier 3 Indian cities (such as Jaipur, Patna, Indore, Madurai, and Guwahati) often write clean code and strong English emails. Under live interview or client-call pressure, however, two failures appear within the first 60 seconds: speakers either freeze mid-sentence, spend 15 to 45 seconds rambling before answering the question, or fall back on Hinglish and filler crutches such as ``matlab'', ``toh'', ``basically'', and ``actually''.
+
+Existing speaking tools fail this group for practical reasons:
+\begin{itemize}
+  \item Accent apps coach American or British pronunciation instead of fixing delayed answers and mid-sentence stalls.
+  \item Text-based prep tools hand out memorized scripts that fall apart as soon as an interviewer asks a follow-up question.
+  \item Most practice tools expect loud speech in a quiet room, which does not work late at night in shared college hostels or paying-guest (PG) accommodation.
+\end{itemize}
+
+\subsection{Why Voice Comes First}
+Typing breaks this product completely. On a keyboard, a speaker can stop for five seconds, stare at a half-written sentence, and press backspace. Writing hides pauses, false starts, and pacing problems. Speaking out loud is necessary both to expose real disfluencies and to build spoken recall for live interviews and client standups.
+
+\subsection{How Fluency Mirror Solves It}
+\begin{enumerate}
+  \item \textbf{Scenario and Role Setup.} The user picks a 45-second drill (Campus Placement, US Client Standup, or HR Behavioral) or uploads a resume PDF alongside a target job description. The app extracts up to 25 stack and project terms into Wispr Flow's custom dictionary and generates three tailored prompts.
+  \item \textbf{Blind Capture (45 Seconds).} The user taps Start Speaking (with optional Hostel Whisper Mode, which increases quiet microphone gain by 3.2x). While the timer counts down, dictated text stays hidden so the user cannot read or fix sentences mid-speech. In parallel, browser audio captures 16 kHz microphone signal to detect silent freezes longer than 1.2 seconds while Wispr Flow produces a clean transcript.
+  \item \textbf{Diagnostic Mirror.} After stopping, four panels compare raw spoken stalls against Wispr Flow's cleaned text: (a) \textit{Time-to-Point}, showing how many seconds passed before the core answer (goal: under 5 seconds), (b) a clickable \textit{Crutch and Pause Map} tied directly to audio playback timestamps, (c) \textit{Three Anchor Beats} (Lead, Proof, Impact) plus a tightened 30-second version in the speaker's own natural words, and (d) three \textit{AI Follow-Up Questions} based on their spoken response and resume.
+  \item \textbf{Attempt 2 Re-Speak.} The user speaks again right away from the three Anchor Beats only and views exact before-and-after changes in Time-to-Point, fillers per minute, and silence freezes.
+\end{enumerate}
+
+\newpage
+\section{Who It Is For}
+
+Fluency Mirror targets two closely related groups across India who face live English speaking pressure weekly or daily:
+\begin{itemize}
+  \item \textbf{Final-year college job-seekers (Tier 2 and Tier 3 campuses):} Engineering and computer science students preparing for campus placement interviews, project demos, and HR rounds while living in shared dorms or family homes.
+  \item \textbf{Early-career remote engineers and support staff:} Junior developers, QA testers, and analysts joining daily 15-minute status standups with US and UK product teams several times a week.
+\end{itemize}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}L{4.2cm} L{3.6cm} Y@{}}
+\toprule
+\textbf{Segment} & \textbf{Estimated Scale} & \textbf{Language and Setting} \\
+\midrule
+Total Addressable Pool (India graduates, bootcamp learners, and junior IT/support staff) & 15 million+ annual candidates and early-career workers & Practice in Indian English shaped by Hindi, Tamil, Telugu, Bengali, and Marathi cadences without penalty for local accents. \\
+\addlinespace[4pt]
+Initial Serviceable Wedge (Active Tier 2/3 campus placement cohorts) & 2.5 million+ final-year placement candidates each year & Daily 5-minute night drills ahead of placement season, shifting to 2 to 3 weekly warm-ups before client calls once placed. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Three product details fit this setting directly: Hostel Whisper Mode (3.2x gain plus browser noise filtering) lets students practice quietly around roommates; Anchor Beats prevent rote memorization by hiding the full 30-second script behind a toggle; and a built-in Demo Profile plus Sample Answer lets any visitor try the tool in one click without microphone permissions or accounts.
+
+\section{Dependencies, Cost Controls, and Outage Fallbacks}
+
+Fluency Mirror is built around a Bring Your Own Key (BYOK) model and offline backup logic so every external tool has a working zero-cost alternative if pricing changes or an API goes down.
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.1cm} L{4.2cm} Y@{}}
+\toprule
+\textbf{Service / Component} & \textbf{Role in Fluency Mirror} & \textbf{Fallback When Costly or Unavailable} \\
+\midrule
+Wispr Flow \newline {\footnotesize (Desktop app and Voice API)} & Cleans messy live speech while loading resume and job keywords into \texttt{dictionary\_context} for accurate spelling of technical terms. &
+1. If live WebSocket streaming drops or returns under 8 words, the app retries once via Wispr Flow's REST audio endpoint.\newline
+2. Default mode pairs the free Wispr Desktop hotkey with browser pause tracking at \$0 API cost.\newline
+3. Built-in Browser Voice (Web Speech API) serves as a one-click backup while keeping WAV playback and freeze tracking working. \\
+\addlinespace[5pt]
+Google Gemini and OpenAI \newline {\footnotesize (BYOK coaching and extraction)} & Computes Time-to-Point, extracts resume keywords, rewrites tight 30-second scripts from spoken text only, and generates follow-up questions. &
+1. Users can paste a free-tier Google AI Studio or OpenAI key in browser settings (saved locally in \texttt{localStorage}), keeping our hosting AI cost at \$0.\newline
+2. Failed Gemini requests cascade across fallback models with a 12-second timeout.\newline
+3. With no key or full API outage, a local rule-based engine scores pauses, tags Hinglish/English fillers, and builds resume drills offline. \\
+\addlinespace[5pt]
+Browser Audio, PDF Parser, and Local Storage & Records 16 kHz microphone audio locally; extracts uploaded PDF text via \texttt{pdf-parse}; saves crutch habits and profiles in browser storage. &
+Zero external database cost. If a site such as LinkedIn blocks automated job-link fetching behind a login wall, the interface prompts the user to paste the job text directly. \\
+\addlinespace[5pt]
+Node 22 and Docker \newline {\footnotesize (Render web service)} & Serves both the React interface and Express API routes from one container on port 3000 with zero required secrets at boot. &
+Includes a standard \texttt{Dockerfile} and \texttt{docker-compose.yml}. Anyone can move between Render, Railway, or local Docker on a laptop via \texttt{docker compose up -{}-build}. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\section{Launch Plan and Growth}
+
+Our launch starts where spoken interview failure is most visible and time-bound, removes login barriers completely, and grows through college cohorts before monetizing turnkey hosted access.
+
+\subsection{Phase 1 (Weeks 1 to 4): First 500 Users via Campus Placement Communities}
+\begin{itemize}
+  \item \textbf{College placement cell pilots.} Partner with student placement coordinators and coding clubs at 5 to 10 Tier 2 and Tier 3 engineering campuses (Indore, Jaipur, Patna, Madurai, Guwahati) right before mock interview weeks.
+  \item \textbf{Zero-signup sharing.} Post 45-second company-prep drill links in college WhatsApp, Telegram, and Discord prep groups pointing directly to \url{https://fluencymirror.onrender.com}. Students finish a full diagnostic in under a minute without creating an account.
+  \item \textbf{Short proof clips.} Share 30-second before-and-after clips on LinkedIn and YouTube Shorts showing Attempt 1 vs.\ Attempt 2 recordings cutting a 14-second preamble down under 5 seconds.
+\end{itemize}
+
+\subsection{Phase 2 (Months 2 to 4): Organic Cohort Loops and Daily Retention}
+\begin{itemize}
+  \item \textbf{Drive-specific drill packs.} When companies schedule campus hiring drives, one student pastes the of\kern0pt ficial job description once and shares the tailored practice topics with batchmates interviewing for the same role.
+  \item \textbf{Daily 5-minute warm-up cue.} Cross-session crutch memory highlights each student's most frequent habit (for example, ``pause instead of basically''), encouraging a 7-day pre-interview habit loop.
+  \item \textbf{Bootcamp partnerships.} Provide interview prep cohorts and peer mock-interview clubs with ready-to-run US standup and behavioral STAR drills at \$0 server AI overhead via BYOK.
+\end{itemize}
+
+\subsection{Phase 3 (Months 4 to 12): Revenue Model}
+\begin{itemize}
+  \item \textbf{Free core tier.} Unlimited offline local analysis, Wispr Desktop dictation mode, and Bring-Your-Own-Key Gemini or OpenAI access at zero hosting margin drag.
+  \item \textbf{B2C Placement Pass (INR 199/month or INR 499/season).} Hosted voice and AI credits included with no API key setup required, multi-week clarity history, and unlimited company-specific mock packs.
+  \item \textbf{B2B2C Campus and Bootcamp Licenses (INR 150 to 300 per student/year).} Annual batch access sold to college placement of\kern0pt fices and training institutes to track spoken readiness across graduating classes.
+\end{itemize}
+
+\section{How We Measure Success}
+
+\begin{center}
+\small
+\begin{tabularx}{\textwidth}{@{}L{3.8cm} L{4.3cm} Y@{}}
+\toprule
+\textbf{Metric} & \textbf{14-Day Target} & \textbf{What It Demonstrates} \\
+\midrule
+Time-to-Point & 40\%+ reduction & Students state their core project result or blocker inside the first 5 seconds instead of losing interviewers early. \\
+Crutches per minute & 50\%+ drop (Attempt 1 to 2) & Timestamped evidence playback plus Anchor Beat re-speaking cuts fillers inside a single 2-minute drill. \\
+7-day drill completion & 70\%+ active completion & Short 45-second drills and Hostel Whisper Mode fit late-night hostel schedules without discomfort. \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+\end{document}
