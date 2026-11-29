@@ -43,7 +43,20 @@ These lines are engineered against Fluency Mirror's exact acoustic & text rules 
 
 ---
 
-## Speech Pack 3: Follow-Up Probe Response (Click `Answer This Probe ->`)
+## Speech Pack 3: End-to-End Ownership & Deployment (`HR Behavioral` Tailored Drill)
+*Ideal for: Tailored HR Behavioral drill ("Ownership in Hackathon Delivery")*
+
+### Attempt 1 — Intentionally Unpolished (~20 seconds)
+> "Actually during the Scaler x Wispr Flow hackathon, basically I saw how friends from Tier 2 colleges froze on interviews even when their code worked...
+> **[PAUSE SILENTLY FOR 1.5 SECONDS]**
+> ...matlab everyone gave them accent scripts, toh we shipped Fluency Mirror end-to-end with zero-secret Docker deployment on Render, Hostel Whisper Mode, and offline fallbacks so anyone can open it with zero signup."
+
+### Attempt 2 — Tightened STAR Answer (~13 seconds)
+> "I took Fluency Mirror from a Scaler x Wispr Flow hackathon concept to live zero-secret Docker production on Render. Recognizing that Tier 2 and Tier 3 students stall in shared hostels, I shipped 3.2x Hostel Whisper Mode, Blind Capture masking, and full offline fallback so candidates run a full voice diagnostic in under 60 seconds with zero signup."
+
+---
+
+## Speech Pack 4: Follow-Up Probe Response (Click `Answer This Probe ->`)
 *Ideal for: Demonstrating Card 4 (`AI Interviewer Follow-Up Probes`) live*
 
 ### Direct Architecture Defense (~15 seconds)
