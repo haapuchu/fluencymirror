@@ -319,6 +319,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 3px;
+      overflow: hidden;
     }
 
     .fm-wave-track::before {
@@ -436,6 +437,71 @@
       .fm-eq i {
         animation: none;
         transform: scaleY(0.6);
+      }
+    }
+
+    .fm-wave-scan {
+      position: absolute;
+      top: 1px;
+      bottom: 1px;
+      left: 0;
+      width: 100%;
+      pointer-events: none;
+      z-index: 2;
+      transform: translateX(-82%);
+      animation: fmWaveSweep 5.6s linear infinite;
+    }
+
+    .fm-wave-scan::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      border-radius: 2px;
+      background: var(--u-accent);
+      opacity: 0.72;
+      box-shadow: -6px 0 10px color-mix(in oklab, var(--u-accent) 26%, transparent);
+    }
+
+    @keyframes fmWaveSweep {
+      0% {
+        transform: translateX(-98%);
+      }
+
+      100% {
+        transform: translateX(0%);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .fm-wave-scan {
+        animation: none;
+        transform: translateX(-68%);
+      }
+    }
+
+    .fm-wave-codec {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .fm-wispr-inline {
+      display: inline-flex;
+      align-items: center;
+      vertical-align: middle;
+      flex: none;
+    }
+
+    @media (hover: hover) {
+      .fm-ev-row {
+        transition: background-color 160ms var(--ease);
+      }
+
+      .fm-ev-row:hover {
+        background: var(--u-fill);
       }
     }
 
@@ -596,71 +662,6 @@
         height: 22px;
         gap: 2px;
         overflow: hidden;
-      }
-
-      .fm-wave-scan {
-        position: absolute;
-        top: 1px;
-        bottom: 1px;
-        left: 0;
-        width: 100%;
-        pointer-events: none;
-        z-index: 2;
-        transform: translateX(-82%);
-        animation: fmWaveSweep 5.6s linear infinite;
-      }
-
-      .fm-wave-scan::after {
-        content: '';
-        position: absolute;
-        right: 0;
-        top: 0;
-        bottom: 0;
-        width: 2px;
-        border-radius: 2px;
-        background: var(--u-accent);
-        opacity: 0.72;
-        box-shadow: -6px 0 10px color-mix(in oklab, var(--u-accent) 26%, transparent);
-      }
-
-      @keyframes fmWaveSweep {
-        0% {
-          transform: translateX(-98%);
-        }
-
-        100% {
-          transform: translateX(0%);
-        }
-      }
-
-      @media (prefers-reduced-motion: reduce) {
-        .fm-wave-scan {
-          animation: none;
-          transform: translateX(-68%);
-        }
-      }
-
-      .fm-wave-codec {
-        display: inline-flex;
-        align-items: center;
-        gap: 5px;
-      }
-
-      .fm-wispr-inline {
-        display: inline-flex;
-        align-items: center;
-        vertical-align: middle;
-        flex: none;
-      }
-
-      @media (hover: hover) {
-        .fm-ev-row {
-          transition: background-color 160ms var(--ease);
-        }
-
-        .fm-ev-row:hover {
-          background: var(--u-fill);
-        }
       }
 
       .fm-wave-meta {
