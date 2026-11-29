@@ -151,6 +151,8 @@ function ProductWorkspace({ onBackToLanding }) {
   const [attempt2Analysis, setAttempt2Analysis] = useState(null);
   const [analyzing, setAnalyzing] = useState(false);
   const [errorBanner, setErrorBanner] = useState('');
+  const [profileRequiredModal, setProfileRequiredModal] = useState(false);
+  const [highlightRoleProfile, setHighlightRoleProfile] = useState(false);
 
   const voice = useVoiceSession();
   const stopInFlightRef = useRef(false);
@@ -203,8 +205,11 @@ function ProductWorkspace({ onBackToLanding }) {
       const activeScenario = overrideScenario || selectedScenario;
       const runId = analysisRunIdRef.current + 1;
       analysisRunIdRef.current = runId;
+      const startedAt = Date.now();
+      const MIN_ANALYSIS_MS = 1900;
       setAnalyzing(true);
       setErrorBanner('');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
       try {
         const headers = { 'Content-Type': 'application/json' };
         if (settings.llmProvider === 'openai' && settings.openaiKey) headers['x-openai-key'] = settings.openaiKey;
@@ -228,9 +233,15 @@ function ProductWorkspace({ onBackToLanding }) {
             llmProvider: settings.llmProvider,
           }),
         });
-        const data = await res.json();
+        const data = await res.json().catch(() => ({}));
         if (analysisRunIdRef.current !== runId) return;
         if (!res.ok) throw new Error(data.message || 'Analysis failed');
+
+        const remainingMs = Math.max(0, MIN_ANALYSIS_MS - (Date.now() - startedAt));
+        if (remainingMs > 0) {
+          await new Promise((resolve) => setTimeout(resolve, remainingMs));
+        }
+        if (analysisRunIdRef.current !== runId) return;
 
         if (targetAttempt === 1) { setAttempt1Analysis(data); setAttempt2Analysis(null); }
         else { setAttempt2Analysis(data); }
@@ -376,6 +387,14 @@ function ProductWorkspace({ onBackToLanding }) {
   };
 
   const handleRunSampleDemo = async () => {
+    const isProfileLoaded = Boolean(
+      resumeText.trim() || jobText.trim() || contextSummary.trim() || dictionaryContext.length > 0
+    );
+    if (!isProfileLoaded) {
+      setProfileRequiredModal(true);
+      setHighlightRoleProfile(true);
+      return;
+    }
     if (!selectedScenario) return;
     setAttemptNumber(1);
     const sampleRaw = selectedScenario.sampleRaw || 'So basically matlab I built this project using React and Node and actually it reduced manual effort by 50 percent.';
@@ -411,10 +430,21 @@ function ProductWorkspace({ onBackToLanding }) {
   };
 
   const handleLoadDemoProfile = async () => {
+    setProfileRequiredModal(false);
+    setHighlightRoleProfile(false);
     setJobText(DEMO_JOB_TEXT);
     setResumeText(DEMO_RESUME_TEXT);
     await handleExtractContext({ resumeText: DEMO_RESUME_TEXT, jobText: DEMO_JOB_TEXT });
   };
+
+  const scrollToRoleProfile = useCallback(() => {
+    setProfileRequiredModal(false);
+    setHighlightRoleProfile(true);
+    requestAnimationFrame(() => {
+      const el = document.getElementById('fm-role-profile');
+      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }, []);
 
   const openCaptureSettings = useCallback(() => {
     setShowKeyPanel(true);
@@ -468,9 +498,31 @@ function ProductWorkspace({ onBackToLanding }) {
     }
     const id = setInterval(() => {
       setAnalysisPhase((prev) => (prev < 2 ? prev + 1 : 2));
-    }, 1100);
+    }, 550);
     return () => clearInterval(id);
   }, [analyzing]);
+
+  useEffect(() => {
+    if (hasRoleContext) {
+      setHighlightRoleProfile(false);
+      setProfileRequiredModal(false);
+    }
+  }, [hasRoleContext]);
+
+  useEffect(() => {
+    if (!highlightRoleProfile || profileRequiredModal) return;
+    const t = setTimeout(() => setHighlightRoleProfile(false), 3500);
+    return () => clearTimeout(t);
+  }, [highlightRoleProfile, profileRequiredModal]);
+
+  useEffect(() => {
+    if (!profileRequiredModal) return;
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setProfileRequiredModal(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [profileRequiredModal]);
 
   const analysisSteps = [
     'Scanning 16 kHz audio & silence freezes (>1.2s)',
@@ -693,6 +745,7 @@ function ProductWorkspace({ onBackToLanding }) {
             analyzing={analyzing}
             onStartSpeaking={() => beginCapture(1)}
             onRunSampleDemo={handleRunSampleDemo}
+            highlightProfile={highlightRoleProfile}
           />
         )}
 
@@ -739,6 +792,69 @@ function ProductWorkspace({ onBackToLanding }) {
           </div>
         )}
       </main>
+
+      {profileRequiredModal && (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/45 backdrop-blur-[2px]"
+          onClick={() => setProfileRequiredModal(false)}
+        >
+          <div
+            role="alertdialog"
+            aria-modal="true"
+            aria-labelledby="fm-role-error-title"
+            aria-describedby="fm-role-error-desc"
+            className="w-full max-w-md rounded-2xl bg-white border border-rose-200 shadow-2xl p-5 sm:p-6 space-y-4 fade-in"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-start gap-3">
+              <span className="inline-flex items-center justify-center w-9 h-9 rounded-xl bg-rose-50 border border-rose-200 text-rose-600 shrink-0">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="10" />
+                  <line x1="12" y1="8" x2="12" y2="12" />
+                  <line x1="12" y1="16" x2="12.01" y2="16" />
+                </svg>
+              </span>
+              <div className="flex-1 min-w-0">
+                <h2 id="fm-role-error-title" className="text-base font-semibold text-zinc-950 tracking-tight">
+                  Target Role &amp; Resume Profile Required
+                </h2>
+                <p id="fm-role-error-desc" className="text-xs sm:text-sm text-zinc-600 mt-1 leading-relaxed">
+                  Please click <strong>Load Demo</strong> (or paste a job description / upload your resume PDF) in the{' '}
+                  <strong>Target Role &amp; Resume Profile</strong> panel before clicking <strong>Try Sample Answer</strong>.
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={scrollToRoleProfile}
+                aria-label="Close error dialog"
+                className="text-zinc-400 hover:text-zinc-700 p-1 rounded-md transition-colors"
+              >
+                <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" aria-hidden="true">
+                  <path d="M4 4l8 8M12 4l-8 8" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-end gap-2 pt-2 border-t border-zinc-100">
+              <button
+                type="button"
+                onClick={scrollToRoleProfile}
+                className="btn btn-ghost btn-sm w-full sm:w-auto justify-center"
+              >
+                Go to Role Profile
+              </button>
+              <button
+                type="button"
+                onClick={handleLoadDemoProfile}
+                disabled={contextLoading}
+                className="btn btn-accent btn-sm w-full sm:w-auto justify-center"
+              >
+                {contextLoading ? 'Loading Demo Profile…' : 'Load Demo Profile'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

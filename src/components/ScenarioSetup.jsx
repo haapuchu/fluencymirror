@@ -44,6 +44,7 @@ export function ScenarioSetup({
   analyzing,
   onStartSpeaking,
   onRunSampleDemo,
+  highlightProfile = false,
 }) {
   const [termsExpanded, setTermsExpanded] = useState(false);
 
@@ -298,8 +299,12 @@ export function ScenarioSetup({
       </section>
 
       {/* Right Column (~40%): Target Role & Resume Profile */}
-      <aside className="lg:col-span-5">
-        <div className="card p-4 sm:p-5 space-y-3.5">
+      <aside id="fm-role-profile" className="lg:col-span-5 scroll-mt-6">
+        <div
+          className={`card p-4 sm:p-5 space-y-3.5 transition-all ${
+            highlightProfile ? 'ring-2 ring-rose-500 border-rose-300 shadow-md' : ''
+          }`}
+        >
           <div className="flex items-start justify-between gap-2">
             <div>
               <h2 className="text-base font-semibold text-zinc-950 tracking-tight">
