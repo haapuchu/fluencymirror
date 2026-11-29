@@ -15,22 +15,22 @@ const MEMORY_STORAGE_KEY = 'fm_crutch_memory_v1';
 const ROLE_PROFILE_STORAGE_KEY = 'fm_role_profile_v1';
 const ONBOARDING_STORAGE_KEY = 'fm_onboarding_dismissed_v1';
 
-const DEMO_JOB_TEXT = `Software Engineer I — Full Stack (Product & Voice AI Workflows)
-SprintGrid Technologies · Bengaluru, India (Direct US Product Collaboration)
+const DEMO_JOB_TEXT = `Product Engineer (Full Stack & Voice AI)
+ClarionVoice Labs · Bengaluru, India (Direct US Engineering Collaboration)
 Responsibilities:
-- Build responsive web interfaces in React, TypeScript/JavaScript, and Tailwind CSS with low-latency feedback.
-- Design Node.js / Express REST & WebSocket APIs backed by PostgreSQL and Redis.
-- Integrate Razorpay/Stripe webhooks and LLM APIs (Gemini / OpenAI) with deterministic JSON validation.
-- Debug latency bottlenecks using EXPLAIN ANALYZE composite indexes and Redis idempotency queues.
-- Package services with Docker Compose and give concise updates in daily 15-minute US product standups.
-Preferred: Web Audio API (AudioWorklet), >1.2s silence detection, structured JSON coaching.`;
+- Build responsive React and Tailwind CSS interfaces for real-time audio capture and waveform scrubbing.
+- Architect 16 kHz mono PCM browser pipelines using Web Audio AudioWorklet with quiet-room mic gain and >1.2s silence detection.
+- Integrate Wispr Flow (WebSocket streaming + REST fallback) with custom dictionary_context injection for technical vocabulary.
+- Pair deterministic audio telemetry with BYOK Google Gemini / OpenAI coaching and offline local rule-based fallbacks in Node.js/Express and Docker.
+- Deliver concise, <5s Time-to-Point spoken project demos and blocker updates in daily 15-minute US standups.`;
 
-const DEMO_RESUME_TEXT = `Aarav Kulkarni — B.Tech CSE (2026), SGSITS Indore (CGPA 8.42)
-Intern, Keka Payroll & Fintech Systems (May–Aug 2025): Built Node.js/Express Razorpay webhook services; fixed >4s PostgreSQL p95 latency via EXPLAIN ANALYZE composite index down to 180ms; added Redis idempotency keys across 15k daily transactions; presented weekly standups to US PMs.
-Projects:
-- MediQueue (React, Node.js, PostgreSQL, Twilio SMS, Docker): Campus clinic token & wait-time queue cutting waiting time from 45 min by 60%.
-- VoiceBridge (React, Web Audio API AudioWorklet, WebSockets, Gemini API): 16 kHz mono PCM pipeline with 3.2x gain and >1.2s freeze detection.
-- HookWatch (TypeScript, Express, Redis, Tailwind CSS): SHA-256 webhook inspector & retry dashboard.`;
+const DEMO_RESUME_TEXT = `Adit Singh — Creator of Fluency Mirror (Team Lotux, Scaler x Wispr Flow Hackathon)
+Live Production App: fluencymirror.onrender.com | GitHub: haapuchu/fluencymirror
+Featured Product — Fluency Mirror (React, Tailwind CSS, Node.js, Wispr Flow, Gemini API, Docker):
+- Built a voice-first spoken clarity coach helping Indian college graduates and early-career engineers eliminate >1.2s mid-sentence freezes, Hinglish filler crutches (matlab, toh, basically), and slow preambles during live interviews.
+- Engineered a 16 kHz mono PCM AudioWorklet pipeline with Hostel Whisper Mode (3.2x gain boost) for shared hostel practice and clickable 64-bar waveform scrubbing.
+- Integrated Wispr Flow Desktop + WebSocket streaming with REST fallback and dynamic dictionary_context keyword injection from PDF resumes (pdf-parse) and job descriptions.
+- Built BYOK Google Gemini / OpenAI diagnostics (Time-to-Point, 3 Anchor Beats, AI Follow-Up Probes) backed by a zero-key deterministic offline analyzer inside a single Docker container.`;
 
 const DEFAULT_SETTINGS = {
   captureMode: 'wispr_desktop',

@@ -1,0 +1,129 @@
+%-------------------------
+% 1-Page ATS Resume — Adit Singh (Personalized for Fluency Mirror Demo)
+% Compiled with Tectonic -> Upload demo/Adit_Singh_Resume.pdf into Fluency Mirror
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage{tabularx}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.55in}
+\addtolength{\textheight}{1.1in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\titlerule \vspace{-5pt}]
+
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Adit Singh} \\ \vspace{2pt}
+    \small India (Open to Relocation / Remote) $|$ \href{https://fluencymirror.onrender.com}{\underline{fluencymirror.onrender.com}} $|$
+    \href{https://github.com/haapuchu/fluencymirror}{\underline{github.com/haapuchu/fluencymirror}}
+\end{center}
+
+%-----------SUMMARY / FOCUS-----------
+\section{Engineering Focus}
+  \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{Full-Stack \& Voice AI builder focused on low-latency browser audio pipelines, real-time WebSocket streaming, structured LLM coaching workflows, and resilient zero-downtime web applications. Creator of \textbf{Fluency Mirror} (Team Lotux, Scaler x Wispr Flow Hackathon).}}
+  \end{itemize}\vspace{-6pt}
+
+%-----------FEATURED VOICE AI PRODUCT-----------
+\section{Featured Product}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Fluency Mirror} $|$ \emph{React, Node.js, Wispr Flow, Gemini API, AudioWorklet, Docker}}{2026 (Live)}
+      \resumeItemListStart
+        \resumeItem{Built a voice-first diagnostic coach helping Indian graduates and early-career engineers eliminate \textgreater 1.2s mid-sentence freezes, Hinglish filler crutches (\textit{matlab, toh, basically}), and slow preambles during live interviews and US standups.}
+        \resumeItem{Engineered a 16 kHz mono PCM browser capture pipeline using Web Audio \textbf{AudioWorklet} with \textbf{Hostel Whisper Mode} (3.2x microphone gain boost + noise suppression) so candidates can practice quietly in shared hostel rooms.}
+        \resumeItem{Integrated \textbf{Wispr Flow} via Desktop dictation mode and live WebSocket audio streaming with automatic REST retry fallback, preloading up to 25 resume and job-description terms into \texttt{dictionary\_context} for domain accuracy.}
+        \resumeItem{Implemented dual-stream diagnostics pairing acoustic freeze timestamps with BYOK \textbf{Google Gemini} / \textbf{OpenAI} analysis to compute Time-to-Point (target \textless 5s), clickable waveform scrubbing, 3 Anchor Beats, and AI follow-up probes.}
+        \resumeItem{Architected a deterministic offline rule engine fallback, SSRF-checked job URL parser, PDF resume extractor (\texttt{pdf-parse}), and single-container \textbf{Docker} deployment live on Render with zero required secrets at boot.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------ADDITIONAL PROJECTS-----------
+\section{Additional Engineering Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Real-Time Audio Diagnostic Waveform \& Playback Scrubber} $|$ \emph{Web Audio API, React, SVG}}{2025}
+      \resumeItemListStart
+        \resumeItem{Decoded recorded WAV streams in-browser to render 64-bar amplitude waveforms overlaid with clickable Hinglish crutch markers and shaded \textgreater 1.2s freeze bands supporting variable 0.85x--1.25x playback scrubbing.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{Multi-Provider BYOK AI Orchestrator \& Local Fallback Engine} $|$ \emph{Node.js, Express, Gemini, OpenAI}}{2025}
+      \resumeItemListStart
+        \resumeItem{Designed timeout-bounded (12s) Gemini model cascades with strict JSON schema validation and instant failover to a deterministic Hinglish/English crutch detector when API keys are absent or rate-limited.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: JavaScript (ES6+), TypeScript, Python, SQL, HTML/CSS} \\
+     \textbf{Frontend \& Audio}{: React 18, Vite, Tailwind CSS, Web Audio API (AudioWorklet), SpeechSynthesis, Responsive Mobile UI} \\
+     \textbf{Voice \& AI APIs}{: Wispr Flow (Client WebSocket, REST API, dictionary\_context), Google Gemini API, OpenAI API} \\
+     \textbf{Backend \& Infra}{: Node.js 22, Express, REST \& WebSockets, pdf-parse, Docker, Docker Compose, Render, Git/GitHub}
+    }}
+ \end{itemize}
+
+%-----------HACKATHON & LEADERSHIP-----------
+\section{Hackathons \& Achievements}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Scaler x Wispr Flow Hackathon (Team Lotux)} $|$ \emph{Product Lead \& Full-Stack Builder}}{2026}
+      \resumeItemListStart
+        \resumeItem{Designed, shipped, and deployed Fluency Mirror end-to-end with live Wispr Flow integration, interactive waveform scrubbing, mobile-first layout, and an executive pitch proposal targeting 15M+ Indian engineering job-seekers.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\end{document}
