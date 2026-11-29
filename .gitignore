@@ -1,0 +1,10 @@
+node_modules
+dist
+.env
+.env.local
+.agents
+.taste-skill
+skills-lock.json
+PROJECT_HANDOFF.md
+*.log
+.DS_Store

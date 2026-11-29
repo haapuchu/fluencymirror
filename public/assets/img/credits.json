@@ -1,0 +1,95 @@
+{
+ "note": "Credits for the photographs in this folder: photos.mjs credits prints the footer block for the ones the pages use.",
+ "photos": [
+  {
+   "file": "photo-d183.webp",
+   "files": [
+    "photo-d183-500.webp",
+    "photo-d183-960.webp",
+    "photo-d183.webp"
+   ],
+   "id": "d183",
+   "alt": "Open blank notebook with a ribbon marker and a pencil lying across the pages on a dark wooden table",
+   "by": "Jan Kahánek",
+   "licence": "CC0",
+   "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+   "page": "https://commons.wikimedia.org/wiki/File:Tabel_day_1_(Unsplash).jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f107800918.webp",
+   "files": [
+    "photo-f107800918-500.webp",
+    "photo-f107800918-960.webp",
+    "photo-f107800918.webp"
+   ],
+   "id": "f107800918",
+   "alt": "Shure MV7 microphone",
+   "by": "Panos Sakalakis",
+   "licence": "CC BY 2.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by/2.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Shure_MV7_microphone.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f63824612.webp",
+   "files": [
+    "photo-f63824612-500.webp",
+    "photo-f63824612-960.webp",
+    "photo-f63824612.webp"
+   ],
+   "id": "f63824612",
+   "alt": "Software Developer at Work",
+   "by": "Tsinkala",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Software_Developer_at_Work.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f100898012.webp",
+   "files": [
+    "photo-f100898012-500.webp",
+    "photo-f100898012-960.webp",
+    "photo-f100898012.webp"
+   ],
+   "id": "f100898012",
+   "alt": "Study Areas on 3rd Floor at the HCC",
+   "by": "D00264450",
+   "licence": "CC BY-SA 4.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Study_Areas_on_3rd_Floor_at_the_HCC.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f138521615.webp",
+   "files": [
+    "photo-f138521615-500.webp",
+    "photo-f138521615-960.webp",
+    "photo-f138521615.webp"
+   ],
+   "id": "f138521615",
+   "alt": "Micròfon de pòdcast i llibres en català",
+   "by": "Xavier Dengra",
+   "licence": "CC0",
+   "licenceUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+   "page": "https://commons.wikimedia.org/wiki/File:Micr%C3%B2fon_de_p%C3%B2dcast_i_llibres_en_catal%C3%A0.jpg",
+   "source": "Wikimedia Commons"
+  },
+  {
+   "file": "photo-f61888742.webp",
+   "files": [
+    "photo-f61888742-500.webp",
+    "photo-f61888742-960.webp",
+    "photo-f61888742.webp"
+   ],
+   "id": "f61888742",
+   "alt": "Headphones on desk",
+   "by": "Lirazelf",
+   "licence": "CC BY-SA 3.0",
+   "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+   "page": "https://commons.wikimedia.org/wiki/File:Headphones_on_desk.jpg",
+   "source": "Wikimedia Commons"
+  }
+ ]
+}

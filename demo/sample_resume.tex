@@ -1,0 +1,163 @@
+%-------------------------
+% Authentic 1-Page Indian SDE Resume (Jake's / Overleaf Standard Template)
+% Compile on Overleaf (pdfLaTeX) or local MiKTeX/TeX Live -> Upload resulting PDF into Fluency Mirror
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins matching standard 1-page ATS SDE resume
+\addtolength{\oddsidemargin}{-0.5in}
+\addtolength{\evensidemargin}{-0.5in}
+\addtolength{\textwidth}{1in}
+\addtolength{\topmargin}{-.55in}
+\addtolength{\textheight}{1.1in}
+
+\urlstyle{same}
+
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Ensures generated PDF is machine-readable by pdf-parse / ATS
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & #2 \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE  %%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\begin{document}
+
+%----------HEADING----------
+\begin{center}
+    \textbf{\Huge \scshape Aarav Kulkarni} \\ \vspace{2pt}
+    \small +91 98264 51720 $|$ \href{mailto:aarav.kulkarni.dev@gmail.com}{\underline{aarav.kulkarni.dev@gmail.com}} $|$
+    \href{https://linkedin.com/in/aarav-kulkarni-sde}{\underline{linkedin.com/in/aarav-kulkarni-sde}} $|$
+    \href{https://github.com/aaravkulkarni}{\underline{github.com/aaravkulkarni}} \\
+    \small Indore, Madhya Pradesh (Open to Relocation: Bengaluru / Remote)
+\end{center}
+
+%-----------EDUCATION-----------
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Shri Govindram Seksaria Institute of Technology and Science (SGSITS)}{Indore, India}
+      {Bachelor of Technology in Computer Science and Engineering; CGPA: 8.42 / 10.0}{Aug 2022 -- May 2026}
+  \resumeSubHeadingListEnd
+
+%-----------EXPERIENCE-----------
+\section{Experience}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Software Engineering Intern}{May 2025 -- Aug 2025}
+      {Keka Payroll \& Fintech Systems}{Hyderabad (Remote)}
+      \resumeItemListStart
+        \resumeItem{Built and maintained \textbf{Node.js / Express} webhook ingestion services for \textbf{Razorpay} payout status reconciliation, resolving staging HMAC signature mismatch issues across rotated secrets.}
+        \resumeItem{Diagnosed slow dashboard API timeouts (\textgreater 4s p95 latency) using \texttt{EXPLAIN ANALYZE} in \textbf{PostgreSQL}; added composite indexing on \texttt{(tenant\_id, user\_id, created\_at)} and cut endpoint response time to \textbf{180ms}.}
+        \resumeItem{Implemented \textbf{Redis}-backed idempotency keys for duplicate webhook retries, eliminating double-processing bugs across 15,000+ daily sandbox transactions.}
+        \resumeItem{Presented weekly sprint progress and live blocker ETAs directly to US-based product managers during 15-minute standup calls.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------PROJECTS-----------
+\section{Projects}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{MediQueue --- Campus Clinic Queue \& Alert System} $|$ \emph{React, Node.js, PostgreSQL, Twilio SMS, Docker}}{Jan 2025 -- Apr 2025}
+      \resumeItemListStart
+        \resumeItem{Built a real-time token and wait-time estimator for our 2,500-student campus dispensary, reducing average student queue waiting time from \textbf{45 minutes by 60\%}.}
+        \resumeItem{Integrated automated \textbf{Twilio SMS} notifications triggered 2 slots ahead of turn, handling 120+ daily check-ins with optimistic UI updates in \textbf{React}.}
+        \resumeItem{Containerized the Express API, PostgreSQL database, and cron worker using \textbf{Docker Compose} for single-command deployment.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{VoiceBridge --- Real-Time Audio \& Interview Clarity Pipeline} $|$ \emph{React, Web Audio API, WebSockets, Gemini API}}{Sep 2025 -- Present}
+      \resumeItemListStart
+        \resumeItem{Engineered a 16kHz mono PCM capture pipeline via \textbf{AudioWorklet} with 3.2x gain normalization for low-volume environments and real-time \textgreater 1.2s acoustic silence detection.}
+        \resumeItem{Streamed 1-second WAV chunks over \textbf{WebSockets} with REST fallback and enforced deterministic JSON coaching schemas via \textbf{Google Gemini} with a zero-key local analyzer fallback.}
+      \resumeItemListEnd
+
+    \resumeProjectHeading
+      {\textbf{HookWatch --- Lightweight Webhook Inspector \& Replay Dashboard} $|$ \emph{TypeScript, Express, Redis, Tailwind CSS}}{Nov 2024 -- Dec 2024}
+      \resumeItemListStart
+        \resumeItem{Created a developer dashboard to inspect failed webhook payloads, verify SHA-256 signatures, and trigger exponential-backoff retries via \textbf{Redis} streams.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+%-----------TECHNICAL SKILLS-----------
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{Languages}{: JavaScript (ES6+), TypeScript, Java, SQL, Python, HTML/CSS} \\
+     \textbf{Frontend}{: React, Vite, Tailwind CSS, Web Audio API (AudioWorklet), WebSockets} \\
+     \textbf{Backend \& Databases}{: Node.js, Express, PostgreSQL, Redis, REST APIs, Razorpay Webhooks, Gemini / OpenAI APIs} \\
+     \textbf{DevOps \& Tools}{: Docker, Docker Compose, Git, GitHub Actions, Linux, Postman}
+    }}
+ \end{itemize}
+
+%-----------ACHIEVEMENTS & COURSEWORK-----------
+\section{Achievements \& Leadership}
+  \resumeSubHeadingListStart
+    \resumeProjectHeading
+      {\textbf{Smart India Hackathon (SIH)} $|$ \emph{Grand Finale Finalist (Software Edition)}}{2024}
+      \resumeItemListStart
+        \resumeItem{Led backend architecture for a 6-member student team selected among top 5 teams nationwide out of 400+ problem-statement submissions.}
+      \resumeItemListEnd
+    \resumeProjectHeading
+      {\textbf{Competitive Programming \& Core CS} $|$ \emph{Data Structures, DBMS, Computer Networks, Operating Systems}}{}
+      \resumeItemListStart
+        \resumeItem{Solved 450+ algorithmic problems across LeetCode and CodeStudio; Campus Coding Club Coordinator mentoring 80+ sophomores.}
+      \resumeItemListEnd
+  \resumeSubHeadingListEnd
+
+\end{document}
