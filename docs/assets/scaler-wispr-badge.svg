@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="520" height="54" viewBox="0 0 520 54" fill="none">
-  <rect x="0.5" y="0.5" width="519" height="53" rx="12" fill="#0F172A" stroke="#334155"/>
+<svg xmlns="http://www.w3.org/2000/svg" width="576" height="54" viewBox="0 0 576 54" fill="none">
+  <rect x="0.5" y="0.5" width="575" height="53" rx="12" fill="#0F172A" stroke="#334155"/>
   <!-- SCALER wordmark + blue cube mark -->
   <text x="26" y="34" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="800" letter-spacing="1.6">SCALER</text>
   <rect x="122" y="16" width="22" height="22" rx="4" fill="#2563EB"/>
@@ -16,6 +16,6 @@
     <path d="M89.955 57.2829C84.9925 57.2829 80.9707 61.2967 80.9707 66.2494V103.206C80.9707 108.159 84.9925 112.172 89.955 112.172C94.9175 112.172 98.9393 108.159 98.9393 103.206V66.2494C98.9393 61.2967 94.9175 57.2829 89.955 57.2829Z" fill="#F8FAFC"/>
   </g>
   <text x="224" y="34" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="20" font-weight="700" letter-spacing="-0.3">Wispr Flow</text>
-  <line x1="350" y1="15" x2="350" y2="39" stroke="#334155" stroke-width="1"/>
-  <text x="366" y="31" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.4">TEAM LOTUX · HACKATHON</text>
+  <line x1="348" y1="15" x2="348" y2="39" stroke="#334155" stroke-width="1"/>
+  <text x="366" y="31.5" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" letter-spacing="0.4">TEAM LOTUX · HACKATHON</text>
 </svg>
