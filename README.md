@@ -12,6 +12,10 @@
     <strong>Yumnam Adit Singh</strong> (<strong>Team Lotux</strong>) for the
     <strong>Scaler x Wispr Flow Hackathon</strong>.
   </p>
+  <p>
+    <strong>Live App:</strong>
+    <a href="https://fluencymirror.onrender.com">https://fluencymirror.onrender.com</a>
+  </p>
 
   <p>
     <picture>
@@ -253,4 +257,5 @@ fluencymirror/
 - **Author:** Yumnam Adit Singh
 - **Team:** Team Lotux
 - **Event:** Scaler x Wispr Flow Hackathon
+- **Live App:** [https://fluencymirror.onrender.com](https://fluencymirror.onrender.com)
 - **Repository:** [https://github.com/haapuchu/fluencymirror](https://github.com/haapuchu/fluencymirror)
