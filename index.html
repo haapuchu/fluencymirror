@@ -127,7 +127,8 @@
 
       .hero--split {
         min-height: auto;
-        padding-bottom: 32px;
+        background: #ffffff;
+        padding-bottom: 42px;
       }
 
       .hero--split .hero__grid {
@@ -204,7 +205,37 @@
       main> :is(section, .section):not(.hero) {
         height: auto;
         min-height: auto;
-        padding-block: 44px;
+        padding-block: 52px;
+        border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+      }
+
+      #workflow,
+      #features {
+        background: #f1f5f9;
+      }
+
+      #statement,
+      #drills {
+        background: #ffffff;
+      }
+
+      main> :is(section, .section):not(.hero) .section-head {
+        margin-bottom: 20px;
+      }
+
+      main> :is(section, .section):not(.hero) .section-head::before {
+        content: '';
+        display: block;
+        width: 28px;
+        height: 3px;
+        border-radius: 999px;
+        background: var(--accent);
+        margin-bottom: 12px;
+      }
+
+      main> :is(section, .section):not(.hero) .section-head h2 {
+        font-size: 25px;
+        line-height: 31px;
       }
 
       main> :is(section, .section)>.wrap>.fill:not(.panel:has(> .dg)) {
@@ -217,26 +248,51 @@
         flex: none;
         width: 100%;
         min-height: max(var(--p-h, 390px), var(--dg-min, 390px));
+        margin-top: 20px !important;
       }
 
-      #workflow .fm-step-grid {
-        gap: 14px;
+      #statement .grid.grid--top {
+        gap: 20px;
+      }
+
+      #statement .span-6 > p:first-child {
+        font-size: 16px !important;
+        line-height: 24px !important;
+        color: var(--muted) !important;
       }
 
       #statement .mo-la__type {
-        font-size: clamp(26px, 7.2vw, 34px);
+        font-size: clamp(24px, 7vw, 30px);
+        line-height: 1.12;
       }
 
       #features .card {
-        padding: 14px 16px;
+        padding: 16px;
+        background: #ffffff;
       }
 
       #features .grid {
-        gap: 10px;
+        gap: 12px;
+      }
+
+      #drills .grid.fill {
+        gap: 18px;
       }
 
       #drills .rows li {
-        padding-block: 10px;
+        padding-block: 12px;
+      }
+
+      footer.closing {
+        background: #f1f5f9;
+        border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+        padding-top: 44px;
+      }
+
+      #close .closing__links {
+        margin-top: 28px;
+        padding-top: 24px;
+        border-top: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
       }
     }
 
@@ -741,13 +797,21 @@
 
     @media (max-width: 639px) {
       .fm-step-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 12px;
+        grid-template-columns: 1fr;
+        gap: 10px;
       }
 
       .fm-step-grid>div {
         grid-column: auto / span 1;
-        padding-top: 10px;
+        border: 1px solid color-mix(in oklab, var(--ink) 10%, transparent);
+        border-radius: 12px;
+        background: #ffffff;
+        padding: 12px 14px;
+        box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+      }
+
+      .fm-step-grid>div::after {
+        display: none;
       }
     }
 
@@ -1250,9 +1314,18 @@
     }
 
     @media (max-width: 639px) {
+      .fm-guard-list {
+        border-top: none;
+        gap: 10px;
+      }
+
       .fm-guard-row {
-        gap: 3px;
-        padding: 10px 0;
+        gap: 4px;
+        padding: 12px 14px;
+        border-radius: 12px;
+        background: #f8fafc;
+        border: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
+        border-bottom: 1px solid color-mix(in oklab, var(--ink) 9%, transparent);
       }
 
       .fm-blind-panel .ui-head {
@@ -1386,12 +1459,6 @@
         aspect-ratio: 16 / 10;
         min-height: 190px;
         max-height: 240px;
-      }
-    }
-
-    @media (max-width: 639px) {
-      .mo-la__type {
-        font-size: clamp(28px, 7.5vw, 38px);
       }
     }
   </style>
