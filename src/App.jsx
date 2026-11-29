@@ -150,6 +150,7 @@ function ProductWorkspace({ onBackToLanding }) {
   const [dictatedText, setDictatedText] = useState('');
   const [attempt1Analysis, setAttempt1Analysis] = useState(null);
   const [attempt2Analysis, setAttempt2Analysis] = useState(null);
+  const [isSampleSession, setIsSampleSession] = useState(false);
   const [analyzing, setAnalyzing] = useState(false);
   const [errorBanner, setErrorBanner] = useState('');
   const [profileRequiredModal, setProfileRequiredModal] = useState(false);
@@ -264,6 +265,7 @@ function ProductWorkspace({ onBackToLanding }) {
     if (stopInFlightRef.current) return;
     stopInFlightRef.current = true;
     try {
+      setIsSampleSession(false);
       const result = await voice.stopRecording({
         manualDictatedText: settings.captureMode === 'wispr_desktop' ? dictatedText : '',
       });
@@ -281,6 +283,7 @@ function ProductWorkspace({ onBackToLanding }) {
     async (nextAttempt, customScenario) => {
       const targetScenario = customScenario || selectedScenario;
       if (customScenario) setSelectedScenario(customScenario);
+      setIsSampleSession(false);
       setErrorBanner('');
       setAttemptNumber(nextAttempt);
       setDictatedText('');
@@ -397,6 +400,7 @@ function ProductWorkspace({ onBackToLanding }) {
       return;
     }
     if (!selectedScenario) return;
+    setIsSampleSession(true);
     setAttemptNumber(1);
     const sampleRaw = selectedScenario.sampleRaw || 'So basically matlab I built this project using React and Node and actually it reduced manual effort by 50 percent.';
     const sampleClean = selectedScenario.sampleClean || 'I built this project using React and Node, reducing manual effort by 50 percent.';
@@ -796,7 +800,7 @@ function ProductWorkspace({ onBackToLanding }) {
               analysis={currentAnalysis}
               rawTranscript={voice.rawTranscript}
               cleanedTranscript={voice.cleanedTranscript}
-              audioUrl={voice.audioUrl}
+              audioUrl={isSampleSession ? '' : voice.audioUrl}
               hasRoleContext={hasRoleContext}
               onStartRespeak={() => beginCapture(2)}
               onPracticeFollowUp={handlePracticeFollowUp}

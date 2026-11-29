@@ -36,6 +36,45 @@ Candidates often write clean code and strong technical notes, yet lose clarity w
 
 ---
 
+## Product Screenshots
+
+### Landing Overview (`/`)
+Presents the spoken clarity workflow, Wispr Flow dual-stream diagnostic preview, and direct entry into the workspace.
+
+<p align="center">
+  <img src="docs/screenshots/landing-page.png" alt="Fluency Mirror Landing Page showing hero headline and diagnostic preview card" width="900" />
+</p>
+
+### Practice Workspace & Role Calibration (`/app`)
+Allows candidates to pick a timed scenario, sync their Resume PDF and target Job Description into Wispr Flow's `dictionary_context`, toggle `3.2x` Hostel Whisper Mode, and track cross-session crutch patterns.
+
+<p align="center">
+  <img src="docs/screenshots/product-setup.png" alt="Fluency Mirror Workspace Setup showing tailored drills, Hostel Whisper Mode, and Target Role profile" width="900" />
+</p>
+
+### Blind Capture (`45s` Recording)
+Live transcript remains masked while 16 kHz PCM audio monitors input volume, Hostel Whisper gain, and silence freezes longer than 1.2 seconds.
+
+<p align="center">
+  <img src="docs/screenshots/blind-capture.png" alt="Fluency Mirror Blind Capture recording interface with 44s countdown timer and masked dictation" width="900" />
+</p>
+
+### Real-Time Analysis Pipeline
+Progressive 3-step diagnostic screen scanning 16 kHz freezes, Hinglish/filler markers, and role-to-resume calibration before opening results.
+
+<p align="center">
+  <img src="docs/screenshots/analysis-screen.png" alt="Fluency Mirror 3-step speech analysis progress screen" width="900" />
+</p>
+
+### Fluency Mirror Results & AI Follow-Up Probes
+Interactive waveform timeline with clickable filler and freeze markers, Time-to-Point target gauge (`<5s`), Crutch & Pause Map, 3 Anchor Beats (`LEAD`, `PROOF`, `IMPACT`), and role-aligned interviewer probes.
+
+<p align="center">
+  <img src="docs/screenshots/results-page.png" alt="Fluency Mirror Results page showing waveform timeline, Time-to-Point, Crutch and Pause Map, 3 Anchor Beats, and AI Follow-Up Probes" width="900" />
+</p>
+
+---
+
 ## Powered By: Voice & AI Stack
 
 Fluency Mirror integrates **Wispr Flow** as the primary speech interface alongside bring-your-own-key LLM adapters and a deterministic local fallback engine so the application remains usable offline or without external API keys.
