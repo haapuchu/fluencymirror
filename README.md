@@ -15,6 +15,9 @@
   <p>
     <strong>Live App:</strong>
     <a href="https://fluencymirror.onrender.com">https://fluencymirror.onrender.com</a>
+    &nbsp;&middot;&nbsp;
+    <strong>Demo Video:</strong>
+    <a href="https://www.youtube.com/watch?v=So0GeOfIn-c">YouTube Walkthrough (2:49)</a>
   </p>
 
   <p>
@@ -22,6 +25,19 @@
       <source media="(prefers-color-scheme: dark)" srcset="docs/assets/wispr-flow-logo-dark.svg" />
       <img src="public/assets/icons/wispr-flow-logo.svg" alt="Powered by Wispr Flow" height="30" />
     </picture>
+  </p>
+</div>
+
+---
+
+## Demo Video
+
+<div align="center">
+  <a href="https://www.youtube.com/watch?v=So0GeOfIn-c">
+    <img src="docs/assets/demo-thumbnail.jpg" alt="Watch the Fluency Mirror Demo Video on YouTube" width="760" />
+  </a>
+  <p>
+    <a href="https://www.youtube.com/watch?v=So0GeOfIn-c"><strong>Watch the Demo on YouTube &rarr;</strong></a>
   </p>
 </div>
 
