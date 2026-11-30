@@ -9,7 +9,6 @@ import { RespeakComparison } from './components/RespeakComparison.jsx';
 import { CrutchMemoryBar } from './components/CrutchMemoryBar.jsx';
 import { OnboardingGuide } from './components/OnboardingGuide.jsx';
 import { LandingPage } from './pages/LandingPage.jsx';
-import { OptimalAttempt2Page } from './pages/OptimalAttempt2Page.jsx';
 
 const SETTINGS_STORAGE_KEY = 'fm_byok_settings_v1';
 const MEMORY_STORAGE_KEY = 'fm_crutch_memory_v1';
@@ -91,21 +90,8 @@ export default function App() {
     }
   }, []);
 
-  const normalizedPath = pathname.replace(/\/+$/, '') || '/';
-  const isAttempt2DemoRoute =
-    normalizedPath === '/app/demo-attempt-2' || normalizedPath === '/app/demo-attempt2';
-
   if (!isAppRoute) {
     return <LandingPage onNavigateApp={() => navigateTo('/app')} />;
-  }
-
-  if (isAttempt2DemoRoute) {
-    return (
-      <OptimalAttempt2Page
-        onBackToApp={() => navigateTo('/app')}
-        onBackToLanding={() => navigateTo('/')}
-      />
-    );
   }
 
   return <ProductWorkspace onBackToLanding={() => navigateTo('/')} />;

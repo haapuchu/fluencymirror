@@ -113,7 +113,6 @@ export function FluencyMirror({
   cleanedTranscript,
   audioUrl,
   hasRoleContext,
-  showcaseMode = false,
   onStartRespeak,
   onPracticeFollowUp,
   onBackToSetup,
@@ -649,7 +648,7 @@ export function FluencyMirror({
               <span className="inline-flex items-center gap-1.5">
                 <span className="w-2.5 h-2 rounded-sm bg-rose-500/80" /> Freeze &gt;1.2s
               </span>
-              {!audioUrl && !showcaseMode && (
+              {!audioUrl && (
                 <span className="text-zinc-400">· Sample waveform</span>
               )}
             </div>
